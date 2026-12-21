@@ -3,26 +3,26 @@
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8gb
 #SBATCH --time=00:30:00
-#SBATCH --output=/data/gent/vo/000/gvo00027/projects/Spatial/review_ST/Gene_metric/Scripts/gene_content_%j.log
+#SBATCH --output=./gene_content_%j.log
 #
-# Usage (the Scripts/ log folder must exist):
-#   sbatch Scripts/submit_gene_content.sh "<Tissue_type | comma list | all>" [extra arguments for gene_content_upset.R]
+# Usage:
+#   sbatch submit_gene_content.sh "<Tissue_type | comma list | all>" [extra arguments for gene_content_upset.R]
 #
 # Examples:
-#   sbatch Scripts/submit_gene_content.sh "Brain"
-#   sbatch Scripts/submit_gene_content.sh "Brain" --top_n 100
-#   sbatch Scripts/submit_gene_content.sh "Brain" --top_n 200
-#   sbatch Scripts/submit_gene_content.sh "Brain" --top_pct 5        # top 5% most expressed genes
-#   sbatch Scripts/submit_gene_content.sh "Brain" --species "Mouse" --min_umis 10 --min_spots 3
-#   sbatch Scripts/submit_gene_content.sh all --nintersects 25
+#   sbatch submit_gene_content.sh "Brain"
+#   sbatch submit_gene_content.sh "Brain" --top_n 100
+#   sbatch submit_gene_content.sh "Brain" --top_n 200
+#   sbatch submit_gene_content.sh "Brain" --top_pct 5        # top 5% most expressed genes
+#   sbatch submit_gene_content.sh "Brain" --species "Mouse" --min_umis 10 --min_spots 3
+#   sbatch submit_gene_content.sh all --nintersects 25
 
 set -euo pipefail
 
-BASE_DIR="/data/gent/vo/000/gvo00027/projects/Spatial/review_ST/Gene_metric"
+BASE_DIR="./Gene_metric"
 R_MODULE="R-bundle-Bioconductor/3.23-foss-2026.1-R-4.6.1"
 
 if [ "$#" -lt 1 ]; then
-  echo "Usage: sbatch Scripts/submit_gene_content.sh <Tissue_type|all> [extra args]" >&2
+  echo "Usage: sbatch submit_gene_content.sh <Tissue_type|all> [extra args]" >&2
   exit 1
 fi
 TISSUE="$1"; shift
