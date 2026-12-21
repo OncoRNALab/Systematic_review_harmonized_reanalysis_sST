@@ -2,7 +2,7 @@
 
 This repository contains the used scripts for the analyses performed in the systematic review of sequencing-based spatial transcriptomics platforms.
 
-Per platform, a custom script was created that calculates the number of UMIs and genes per spot as well as the number of UMIs per gene and in how many spots this gene was picked up. These scripts are located in the folder 'Platform_scripts'.
+Per platform, a custom script was created that calculates the number of UMIs and genes per spot as well as the number of UMIs per gene and in how many spots this gene was picked up. These scripts are located in the folder 'Platform_scripts'. Each time, this consists out of a .sh and .py script. The .sh script is used for job submission if required. The excel file "per_platform_input_annotation.xlsx" contains information about the input samples per platform. 
 
 ## Part 1: Calculation & data-analysis of the normalized capture performance metric.
 
