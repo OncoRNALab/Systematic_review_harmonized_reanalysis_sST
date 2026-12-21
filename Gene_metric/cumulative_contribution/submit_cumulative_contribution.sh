@@ -3,22 +3,22 @@
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8gb
 #SBATCH --time=00:30:00
-#SBATCH --output=/data/gent/vo/000/gvo00027/projects/Spatial/review_ST/Gene_metric/Scripts/cum_contribution_%j.log
+#SBATCH --output=./cum_contribution_%j.log
 #
-# Usage (the Scripts/ log folder must exist):
-#   sbatch Scripts/submit_cumulative_contribution.sh "<Tissue_type | comma list | all>" [extra arguments for cumulative_contribution.R]
+# Usage:
+#   sbatch submit_cumulative_contribution.sh "<Tissue_type | comma list | all>" [extra arguments for cumulative_contribution.R]
 # Examples:
-#   sbatch Scripts/submit_cumulative_contribution.sh "Brain"
-#   sbatch Scripts/submit_cumulative_contribution.sh all --species "Mouse"
-#   sbatch Scripts/submit_cumulative_contribution.sh "Brain" --common_fraction 0.8 --min_umis 10 --min_spots 3
+#   sbatch submit_cumulative_contribution.sh "Brain"
+#   sbatch submit_cumulative_contribution.sh all --species "Mouse"
+#   sbatch submit_cumulative_contribution.sh "Brain" --common_fraction 0.8 --min_umis 10 --min_spots 3
 
 set -euo pipefail
 
-BASE_DIR="/data/gent/vo/000/gvo00027/projects/Spatial/review_ST/Gene_metric"
+BASE_DIR="./Gene_metric"
 R_MODULE="R-bundle-Bioconductor/3.23-foss-2026.1-R-4.6.1"          # edit to the exact R module on the cluster (check with: module avail R)
 
 if [ "$#" -lt 1 ]; then
-  echo "Usage: sbatch Scripts/submit_cumulative_contribution.sh <Tissue_type|all> [extra args]" >&2
+  echo "Usage: sbatch submit_cumulative_contribution.sh <Tissue_type|all> [extra args]" >&2
   exit 1
 fi
 TISSUE="$1"; shift
