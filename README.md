@@ -1,4 +1,4 @@
-# Systematic review spatial transcriptomics
+# Systematic review & harmonized re-analysis of sequencing-based spatial transcriptomics
 
 This repository contains the used scripts for the analyses performed in the systematic review of sequencing-based spatial transcriptomics platforms.
 
