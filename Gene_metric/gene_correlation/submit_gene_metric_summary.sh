@@ -3,19 +3,19 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=64gb
 #SBATCH --time=04:00:00
-#SBATCH --output=/data/gent/vo/000/gvo00027/projects/Spatial/review_ST/Gene_metric/Scripts/gene_metric_summary_%j.log
+#SBATCH --output=./gene_metric_summary_%j.log
 #
 # Usage (run from any folder; the Scripts/ log folder must exist):
-#   sbatch Scripts/submit_gene_metric_summary.sh [tissue_type|all] [extra arguments for gene_metric_matrix_summary.R]
+#   sbatch submit_gene_metric_summary.sh [tissue_type|all] [extra arguments for gene_metric_matrix_summary.R]
 #
 # Examples:
-#   sbatch Scripts/submit_gene_metric_summary.sh all
-#   sbatch Scripts/submit_gene_metric_summary.sh "olfactory bulb,brain,liver,kidney,spleen,embryo" --species Mouse
-#   sbatch Scripts/submit_gene_metric_summary.sh all --area_unit mm2
+#   sbatch submit_gene_metric_summary.sh all
+#   sbatch submit_gene_metric_summary.sh "olfactory bulb,brain,liver,kidney,spleen,embryo" --species Mouse
+#   sbatch submit_gene_metric_summary.sh all --area_unit mm2
 
 set -euo pipefail
 
-BASE_DIR="/data/gent/vo/000/gvo00027/projects/Spatial/review_ST/Gene_metric"
+BASE_DIR="./Gene_metric"
 R_MODULE="R-bundle-Bioconductor/3.23-foss-2026.1-R-4.6.1"
 
 TISSUE="all"
