@@ -3,21 +3,21 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32gb
 #SBATCH --time=04:00:00
-#SBATCH --output=/data/gent/vo/000/gvo00027/projects/Spatial/review_ST/Gene_metric/Scripts/gene_content_summary_%j.log
+#SBATCH --output=./gene_content_summary_%j.log
 #
-# Usage (run from any folder; the Scripts/ log folder must exist):
-#   sbatch Scripts/submit_gene_content_summary.sh [tissue_type|all] [extra arguments for gene_content_summary.R]
+# Usage:
+#   sbatch submit_gene_content_summary.sh [tissue_type|all] [extra arguments for gene_content_summary.R]
 #
 # Examples:
-#   sbatch Scripts/submit_gene_content_summary.sh all
-#   sbatch Scripts/submit_gene_content_summary.sh "olfactory bulb,brain,liver,kidney,spleen,embryo" --species Mouse
-#   sbatch Scripts/submit_gene_content_summary.sh all --species Mouse --top_n 200
-#   sbatch Scripts/submit_gene_content_summary.sh all --species Mouse --top_pct 5
-#   sbatch Scripts/submit_gene_content_summary.sh all --min_umis 5 --min_spots 2
+#   sbatch submit_gene_content_summary.sh all
+#   sbatch submit_gene_content_summary.sh "olfactory bulb,brain,liver,kidney,spleen,embryo" --species Mouse
+#   sbatch submit_gene_content_summary.sh all --species Mouse --top_n 200
+#   sbatch submit_gene_content_summary.sh all --species Mouse --top_pct 5
+#   sbatch submit_gene_content_summary.sh all --min_umis 5 --min_spots 2
 
 set -euo pipefail
 
-BASE_DIR="/data/gent/vo/000/gvo00027/projects/Spatial/review_ST/Gene_metric"
+BASE_DIR="./Gene_metric"
 R_MODULE="R-bundle-Bioconductor/3.23-foss-2026.1-R-4.6.1"
 
 TISSUE="all"
