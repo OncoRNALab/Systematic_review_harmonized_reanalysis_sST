@@ -4,6 +4,11 @@ This repository contains the used scripts for the analyses performed in the syst
 
 Per platform, a custom script was created that calculates the number of UMIs and genes per spot as well as the number of UMIs per gene and in how many spots this gene was picked up. These scripts are located in the folder 'Platform_scripts'. Each time, this consists out of a .sh and .py script. The .sh script is used for job submission if required. The excel file "per_platform_input_annotation.xlsx" contains information about the input samples per platform. 
 
+All intermediate data can be found on zenodo at 10.5281/zenodo.25488668.
+
+- gene_summary.zip: Summary files containing the number of UMIs per gene and number of spots a gene is picked up.
+- Stats_underTissue.tar.gz: Summary files containing the number of UMIs and genes per spot.
+
 ## Part 1: Calculation & data-analysis of the normalized capture performance metric.
 
 ### A. Features under tissue **surface area corrected** capture performance
