@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=biotypes
-#SBATCH --output=Scripts/biotypes_%j.log
-#SBATCH --error=Scripts/biotypes_%j.log
+#SBATCH --output=biotypes_%j.log
+#SBATCH --error=biotypes_%j.log
 #SBATCH --time=02:00:00
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=16G
@@ -9,11 +9,11 @@
 # =============================================================================
 # Submit script for biotypes.R
 #
-# Usage (from /data/gent/vo/000/gvo00027/projects/Spatial/review_ST/Gene_metric):
-#   sbatch Scripts/submit_biotypes.sh
-#   sbatch Scripts/submit_biotypes.sh "all" --species Mouse
-#   sbatch Scripts/submit_biotypes.sh "Brain,Liver" --species Mouse --top_n 2000
-#   sbatch Scripts/submit_biotypes.sh --tissue_type all --species Mouse --offline TRUE
+# Usage:
+#   sbatch submit_biotypes.sh
+#   sbatch submit_biotypes.sh "all" --species Mouse
+#   sbatch submit_biotypes.sh "Brain,Liver" --species Mouse --top_n 2000
+#   sbatch submit_biotypes.sh --tissue_type all --species Mouse --offline TRUE
 # =============================================================================
 
 set -euo pipefail
@@ -24,7 +24,7 @@ if [[ -f "./Scripts/biotypes.R" ]]; then
 elif [[ -f "./biotypes.R" ]]; then
   WORK_DIR="$(cd .. && pwd)"
 else
-  WORK_DIR="/data/gent/vo/000/gvo00027/projects/Spatial/review_ST/Gene_metric"
+  WORK_DIR="./Gene_metric"
 fi
 cd "$WORK_DIR"
 
@@ -54,7 +54,7 @@ fi
 echo "Working directory: $WORK_DIR"
 echo "Rscript: $(which Rscript)"
 Rscript --version
-echo "Running: Rscript ./Scripts/biotypes.R ${ARGS[*]}"
+echo "Running: Rscript ./biotypes.R ${ARGS[*]}"
 
 Rscript ./Scripts/biotypes.R "${ARGS[@]}"
 
