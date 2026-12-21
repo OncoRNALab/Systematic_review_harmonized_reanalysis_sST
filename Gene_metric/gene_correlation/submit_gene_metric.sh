@@ -3,22 +3,22 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=64gb
 #SBATCH --time=04:00:00
-#SBATCH --output=/data/gent/vo/000/gvo00027/projects/Spatial/review_ST/Gene_metric/Scripts/gene_metric_%j.log
+#SBATCH --output=./gene_metric_%j.log
 #
 # Usage, from any folder (the Scripts/ log folder must exist):
-#   sbatch Scripts/submit_gene_metric.sh "<Tissue_type | comma list | all>" [extra arguments for gene_metric_matrix.R]
+#   sbatch submit_gene_metric.sh "<Tissue_type | comma list | all>" [extra arguments for gene_metric_matrix.R]
 # Examples:
-#   sbatch Scripts/submit_gene_metric.sh "Brain"
-#   sbatch Scripts/submit_gene_metric.sh "Brain" --species "Mouse" --platforms "Visium,Visium HD"
-#   sbatch Scripts/submit_gene_metric.sh all --area_unit mm2
+#   sbatch submit_gene_metric.sh "Brain"
+#   sbatch submit_gene_metric.sh "Brain" --species "Mouse" --platforms "Visium,Visium HD"
+#   sbatch submit_gene_metric.sh all --area_unit mm2
 
 set -euo pipefail
 
-BASE_DIR="/data/gent/vo/000/gvo00027/projects/Spatial/review_ST/Gene_metric"
+BASE_DIR="./Gene_metric"
 R_MODULE="R-bundle-Bioconductor/3.23-foss-2026.1-R-4.6.1"          # edit to the exact R module on the cluster (check with: module avail R)
 
 if [ "$#" -lt 1 ]; then
-  echo "Usage: sbatch Scripts/submit_gene_metric.sh <Tissue_type|all> [extra args]" >&2
+  echo "Usage: sbatch submit_gene_metric.sh <Tissue_type|all> [extra args]" >&2
   exit 1
 fi
 TISSUE="$1"; shift
