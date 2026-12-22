@@ -6,8 +6,8 @@ def find_tissue_positions_list(sample_name):
     # Check relative and absolute paths for spaceranger_output directory
     candidates_dirs = [
         os.path.join("Ex-ST", "processed_data", "spaceranger_output"),
-        "/data/gent/vo/000/gvo00027/projects/Spatial/review_ST/Ex-ST/Ex-ST/processed_data/spaceranger_output",
-        "/data/gent/vo/000/gvo00027/projects/Spatial/review_ST/Ex-ST/processed_data/spaceranger_output",
+        "./processed_data/spaceranger_output",
+        "./processed_data/spaceranger_output",
         os.path.join("..", "processed_data", "spaceranger_output"),
         os.path.join("processed_data", "spaceranger_output"),
         os.path.join("..", "spaceranger_output"),
