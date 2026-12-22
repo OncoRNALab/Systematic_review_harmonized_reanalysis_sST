@@ -1,15 +1,15 @@
 #!/bin/bash
 #SBATCH -J count_table_ST2016
-#SBATCH -D /data/gent/vo/000/gvo00027/projects/Spatial/review_ST/ST2016
+#SBATCH -D ./ST2016
 #SBATCH --mem=16G
 #SBATCH --ntasks-per-node=1
 #SBATCH -t 11:59:00
 #SBATCH --mail-user=jasper.anckaert@ugent.be
 #SBATCH --mail-type=FAIL
-#SBATCH -o /data/gent/vo/000/gvo00027/projects/Spatial/review_ST/ST2016/Scripts/count_table_ST2016_%j.out
-#SBATCH -e /data/gent/vo/000/gvo00027/projects/Spatial/review_ST/ST2016/Scripts/count_table_ST2016_%j.err
+#SBATCH -o ./count_table_ST2016_%j.out
+#SBATCH -e ./count_table_ST2016_%j.err
 
-cd /data/gent/vo/000/gvo00027/projects/Spatial/review_ST/ST2016 2>/dev/null || cd /kyukon/data/gent/vo/000/gvo00027/projects/Spatial/review_ST/ST2016 2>/dev/null || true
+cd ./ST2016 2>/dev/null || cd ./ST2016 2>/dev/null || true
 
 module load scanpy/1.9.8-foss-2023a 2>/dev/null || module load SciPy-bundle 2>/dev/null || true
 
