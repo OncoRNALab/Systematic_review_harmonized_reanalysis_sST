@@ -103,7 +103,7 @@ def find_under_tissue_barcodes(sample_id, input_path):
         os.path.dirname(input_path) or ".",
         ".",
         "..",
-        "/data/gent/vo/000/gvo00027/projects/Spatial/review_ST/MC-ST"
+        "./Double-barcoded_ST"
     ]
 
     tissue_file = None
