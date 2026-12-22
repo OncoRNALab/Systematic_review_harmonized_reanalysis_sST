@@ -1,14 +1,14 @@
 #!/bin/bash
 #SBATCH -J count_table_WellST_Tissue_covered
-#SBATCH -D /data/gent/vo/000/gvo00027/projects/Spatial/review_ST/Well-ST
+#SBATCH -D ./Well-ST
 #SBATCH --mem=32G
 #SBATCH --ntasks-per-node=1
 #SBATCH -t 11:59:00
-#SBATCH -o /data/gent/vo/000/gvo00027/projects/Spatial/review_ST/Well-ST/Scripts/HVD_stats_Well-ST_Tissue_covered.out
-#SBATCH -e /data/gent/vo/000/gvo00027/projects/Spatial/review_ST/Well-ST/Scripts/HVD_stats_Well-ST_Tissue_covered.err
+#SBATCH -o ./HVD_stats_Well-ST_Tissue_covered.out
+#SBATCH -e ./HVD_stats_Well-ST_Tissue_covered.err
 
 # Set working directory
-cd /data/gent/vo/000/gvo00027/projects/Spatial/review_ST/Well-ST
+cd ./Well-ST
 
 module load scanpy/1.9.8-foss-2023a
 
