@@ -5,8 +5,8 @@
 #SBATCH --mem=120G
 #SBATCH --ntasks-per-node=1
 #SBATCH -t 11:59:00
-#SBATCH -o /data/gent/vo/000/gvo00027/projects/Spatial/review_ST/NovaST/Scripts/colsums_tissue_covered.out
-#SBATCH -e /data/gent/vo/000/gvo00027/projects/Spatial/review_ST/NovaST/Scripts/colsums_tissue_covered.err
+#SBATCH -o ./colsums_tissue_covered.out
+#SBATCH -e ./colsums_tissue_covered.err
 
 #Ensure you are in the directory where the input file is located
 cd ./NovaST
