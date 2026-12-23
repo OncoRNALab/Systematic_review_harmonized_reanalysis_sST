@@ -15,7 +15,13 @@ All intermediate data can be found on zenodo at 10.5281/zenodo.25488668.
 
 **Capture_performance/surface_corrected:** Contains the R script used to generate the visualisations.
 
-- capture_performance_surface_only.Rmd: data used to create the visualizations is present in "extended data - metric calculation"
+- capture_performance_surface_only.Rmd
+  
+*Source data in:*
+
+- Extended data.xlsx - metric calculation
+- gene_metrics.xlsx
+- depth_normalized_data.xlsx
 
 ### B. Features under tissue **surface area corrected** AND **depth corrected** capture performance
 
