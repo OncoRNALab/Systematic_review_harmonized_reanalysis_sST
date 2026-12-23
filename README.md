@@ -6,7 +6,7 @@ Per platform, a custom script was created that calculates the number of UMIs and
 
 All intermediate data can be found on zenodo at 10.5281/zenodo.25488668.
 
-- gene_summary.zip: Summary files containing the number of UMIs per gene and number of spots a gene is picked up.
+- gene_summary.zip: Summary files containing the number of UMIs and spots per gene.
 - Stats_underTissue.tar.gz: Summary files containing the number of UMIs and genes per spot.
 
 ## Part 1: Calculation & data-analysis of the normalized capture performance metric.
