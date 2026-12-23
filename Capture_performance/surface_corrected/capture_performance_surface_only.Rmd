@@ -25,7 +25,7 @@ library(cluster)
 ```{r}
 data <- read_xlsx("capture_performance_data.xlsx",
                   sheet="Metric_calculation",
-                  range="B1:AH338")
+                  range="B1:AG335")
 ```
 
 # Loading required columns
