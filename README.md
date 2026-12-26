@@ -26,6 +26,13 @@ All intermediate data can be found on zenodo at 10.5281/zenodo.25488668.
 ### B. Features under tissue **surface area corrected** AND **depth corrected** capture performance
 
 **Capture_performance/surfaceANDdepth_corrected:**
+Capture_performance/umi40: Contains the scripts used to estimate UMI40, the number of UMIs per µm² of tissue-covered features at a reference sequencing depth of 40 raw reads per µm². A random 5 % of the read pairs of each sample is used to estimate the duplication rate, from which the observed UMI count is rescaled to the reference depth. 
+
+- Download_random5P_<platform>.sh: download the FASTQ files of one platform and keep a random 5 % of the read pairs (one script per platform)
+- 01_trim_reads.sh: trim all reads to a fixed length (cutadapt)
+- 02_clone_histogram.sh: build the clone-size histogram of the pilot reads (Clumpify)
+- 03_umi_density.sh: estimate UMI40 with 95 % confidence intervals (preseqR)
+
 
 ## Part 2: Calculation & data-analysis of the captured genes.
 
